@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ACUAREANDO</string>
+    <string name="title_activity_main">ACUAREANDO</string>
+    <string name="package_name">es.mareando.acuareando</string>
+    <string name="custom_url_scheme">es.mareando.acuareando</string>
+    <!-- App ID real de AdMob de ACUAREANDO (cuenta de Roberto). -->
+    <string name="admob_app_id">ca-app-pub-1592024252832745~5927296165</string>
+</resources>

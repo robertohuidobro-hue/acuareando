@@ -1,0 +1,7 @@
+
+# Secretos y artefactos locales
+android/keystore.properties
+*.keystore
+!debug.keystore
+.tools/
+node_modules/

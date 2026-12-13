@@ -1,0 +1,65 @@
+name: Compilar AAB de ACUAREANDO
+
+# Compila el AAB release firmado con la clave de subida de Roberto.
+# Secretos necesarios en GitHub (Settings > Secrets and variables > Actions):
+#   KEYSTORE_BASE64    keystore de subida codificado en base64
+#   KEYSTORE_PASSWORD  contraseña del almacén
+#   KEY_ALIAS          alias de la clave (p. ej. acuareando)
+#   KEY_PASSWORD       contraseña de la clave
+# Nunca subas el keystore ni keystore.properties al repositorio.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias y sincronizar Capacitor
+        run: |
+          npm ci
+          npx cap sync android
+
+      - name: Aceptar licencias e instalar plataforma Android
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" || \
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Preparar firma desde secretos
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > android/acuareando-upload.keystore
+          cat > android/keystore.properties <<EOF
+          storeFile=acuareando-upload.keystore
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+
+      - name: Compilar AAB release
+        working-directory: android
+        run: ./gradlew :app:bundleRelease --no-daemon
+
+      - name: Subir AAB como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: acuareando-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#073b4c">
+<title>ACUAREANDO — Cuida tu acuario y colecciona peces de todos los mares</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======= Cabecera / marcador ======= -->
+  <header id="hud">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M4 30c6-7 12-7 18 0s12 7 22 0" fill="none" stroke="#7fe3d4" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M8 20c5-5 10-5 15 0s10 5 17 0" fill="none" stroke="#f2b04e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="36" cy="10" r="3" fill="#bff3ea"/><circle cx="28" cy="6" r="2" fill="#bff3ea"/>
+      </svg>
+      <div class="brand-text">
+        <h1>ACUAREANDO</h1>
+        <p id="daily-note">Cuaderno de a bordo</p>
+      </div>
+    </div>
+    <div class="wallet" aria-label="Monedas, gemas y nivel">
+      <span class="pill" title="Monedas"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9" fill="#f6c453" stroke="#b97e1e" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#b97e1e" stroke-width="1.6"/></svg><b id="coins">0</b></span>
+      <span class="pill" title="Gemas"><svg viewBox="0 0 24 24" class="ico"><path d="M12 3 20 9 12 21 4 9Z" fill="#9b7ede" stroke="#5f43a8" stroke-width="1.6"/><path d="M4 9h16M12 3 8.5 9 12 21 15.5 9Z" fill="none" stroke="#5f43a8" stroke-width="1.2"/></svg><b id="gems">0</b></span>
+      <button class="pill level" id="level-pill" title="Nivel y experiencia">
+        <svg viewBox="0 0 24 24" class="ico"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8Z" fill="#ffb35c" stroke="#c46a12" stroke-width="1.4"/></svg>
+        <b id="level">Nvl 1</b>
+        <span class="xpbar"><span id="xpfill"></span></span>
+      </button>
+      <button class="pill bell" id="bell" aria-label="Avisos">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M12 3a6 6 0 0 0-6 6c0 5-2 6-2 6h16s-2-1-2-6a6 6 0 0 0-6-6Z" fill="#f2d492" stroke="#a97c2f" stroke-width="1.5"/><circle cx="12" cy="19" r="2.2" fill="#a97c2f"/></svg>
+        <span class="badge" id="bell-badge" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="views">
+
+    <!-- ======= Vista acuario ======= -->
+    <section class="view active" id="view-tank">
+      <div class="sea-strip" id="sea-strip" role="tablist" aria-label="Tus acuarios"></div>
+
+      <div id="tank-wrap">
+        <canvas id="tank" aria-label="Acuario"></canvas>
+
+        <div id="tank-plate">
+          <div>
+            <strong id="plate-name">Cantábrico</strong>
+            <span id="plate-sub">Roca, kelp y agua verde</span>
+          </div>
+          <button id="plate-edit" aria-label="Editar placa del acuario">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17Z" fill="#f2d492" stroke="#7a5a1e" stroke-width="1.5"/></svg>
+          </button>
+        </div>
+
+        <div id="meters">
+          <label>Ánimo <span class="meter"><span id="meter-happy"></span></span></label>
+          <label>Cristal <span class="meter"><span id="meter-clean"></span></span></label>
+        </div>
+
+        <!-- Bote de comida -->
+        <div id="feed-jar" hidden aria-hidden="true">
+          <svg viewBox="0 0 80 96">
+            <rect x="18" y="6" width="44" height="12" rx="4" fill="#8a5a2b"/>
+            <path d="M14 22h52l-4 62a8 8 0 0 1-8 7H26a8 8 0 0 1-8-7Z" fill="#fdf6e3" stroke="#b08a4f" stroke-width="2.5"/>
+            <path d="M17 44h46l-2.4 38H19.4Z" fill="#e8a04c"/>
+            <circle cx="30" cy="58" r="3.4" fill="#c46a12"/><circle cx="44" cy="66" r="3" fill="#a8550d"/><circle cx="52" cy="54" r="2.6" fill="#c46a12"/>
+            <path d="M24 34c6-4 10 3 16 0s10 3 16 0" fill="none" stroke="#0e6b7a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>Escamas de la casa</span>
+        </div>
+
+        <!-- Modo limpieza -->
+        <div id="clean-layer" hidden>
+          <canvas id="clean-canvas"></canvas>
+          <div id="sponge" aria-hidden="true">
+            <svg viewBox="0 0 72 52"><rect x="4" y="8" width="64" height="38" rx="10" fill="#ffd94d" stroke="#d9a514" stroke-width="3"/><circle cx="20" cy="22" r="4" fill="#e8b81c"/><circle cx="38" cy="32" r="5" fill="#e8b81c"/><circle cx="54" cy="20" r="3.4" fill="#e8b81c"/><circle cx="30" cy="40" r="3" fill="#e8b81c"/></svg>
+          </div>
+          <div id="clean-hud">
+            <span>Frota el cristal con la esponja</span>
+            <span class="meter big"><span id="clean-progress"></span></span>
+            <button class="btn small ghost" id="clean-exit">Salir</button>
+          </div>
+        </div>
+
+        <div id="tank-locked" hidden>
+          <svg viewBox="0 0 24 24" class="lock-ico"><rect x="5" y="10" width="14" height="10" rx="2" fill="#f2d492" stroke="#7a5a1e" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#f2d492" stroke-width="2.4"/></svg>
+          <p id="tank-locked-text">Este mar se abre al nivel 2</p>
+        </div>
+
+        <div id="tank-empty" hidden>
+          <p>Esta pecera aún no tiene peces.</p>
+          <button class="btn brass" id="empty-go-collection">Ver especies de este mar</button>
+        </div>
+
+        <div id="toast" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="care-row">
+        <button class="care" id="btn-feed">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M7 3h10v3H7zM6 8h12l-1.2 12H7.2Z" fill="#f6c453" stroke="#8a5a2b" stroke-width="1.4"/></svg>
+          Alimentar
+        </button>
+        <button class="care" id="btn-clean">
+          <svg viewBox="0 0 24 24" class="ico"><rect x="3" y="8" width="18" height="11" rx="3" fill="#ffd94d" stroke="#d9a514" stroke-width="1.6"/><circle cx="9" cy="13" r="1.8" fill="#e8b81c"/><circle cx="15" cy="16" r="1.5" fill="#e8b81c"/></svg>
+          Limpiar
+        </button>
+        <button class="care" id="btn-decor">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 21V11M12 11c0-4-4-4-4-8M12 13c0-4 5-4 5-9M8 21c1-3 7-3 8 0Z" fill="none" stroke="#ff8a7a" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Decorar
+        </button>
+        <button class="care" id="btn-lay">
+          <svg viewBox="0 0 24 24" class="ico"><ellipse cx="12" cy="13" rx="7" ry="9" fill="#fff4d6" stroke="#c9a24d" stroke-width="1.6"/><circle cx="12" cy="15" r="3" fill="#f2b04e"/></svg>
+          Puesta
+        </button>
+      </div>
+
+      <div class="reward-row" id="reward-row"></div>
+    </section>
+
+    <!-- ======= Vista colección ======= -->
+    <section class="view" id="view-collection">
+      <div class="panel-head">
+        <h2>Libreta de especies</h2>
+        <p id="collection-count"></p>
+      </div>
+      <div class="filter-row" id="collection-filters"></div>
+      <button class="mareando-cta" id="btn-mareando">
+        <span class="gold-dot"></span>
+        <span><strong>Identificar con Mareando</strong><small>Foto de tu captura real y el pez entra con marca dorada</small></span>
+        <span class="chev">›</span>
+      </button>
+      <div class="species-grid" id="species-grid"></div>
+    </section>
+
+    <!-- ======= Vista jugar ======= -->
+    <section class="view" id="view-games">
+      <div class="panel-head">
+        <h2>Jugar un rato</h2>
+        <p>Minijuegos para ganar monedas, experiencia y peces sin Mareando.</p>
+      </div>
+      <div id="games-list"></div>
+      <div id="game-stage" hidden></div>
+    </section>
+
+    <!-- ======= Vista huevos ======= -->
+    <section class="view" id="view-eggs">
+      <div class="panel-head">
+        <h2>Incubadora</h2>
+        <p>Los peces ovíparos ponen huevos. Cuídalos y mira nacer alevines.</p>
+      </div>
+      <div id="eggs-list"></div>
+    </section>
+
+    <!-- ======= Vista más: avisos y publicidad ======= -->
+    <section class="view" id="view-more">
+      <div class="panel-head">
+        <h2>Cuaderno del patrón</h2>
+        <p>Avisos, publicidad y reglas del juego, sin letra pequeña.</p>
+      </div>
+      <div id="notices-box"></div>
+      <div id="ads-box"></div>
+    </section>
+  </main>
+
+  <!-- Banner publicitario simulado -->
+  <div id="ad-banner" hidden>
+    <span class="ad-tag">Publicidad</span>
+    <div id="ad-banner-body"></div>
+    <button id="ad-banner-close" aria-label="Cerrar banner">✕</button>
+  </div>
+
+  <!-- Navegación inferior -->
+  <nav id="tabbar" aria-label="Secciones">
+    <button class="tab active" data-view="tank">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M3 12c3-4 7-6 11-6 3 0 5 1 7 3-1 1-1 5 0 6-2 2-4 3-7 3-4 0-8-2-11-6Z" fill="currentColor"/><circle cx="16.5" cy="11" r="1.3" fill="#073b4c"/></svg>
+      Acuario
+    </button>
+    <button class="tab" data-view="collection">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 18a2 2 0 0 1 2-2h13" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      Libreta
+    </button>
+    <button class="tab" data-view="games">
+      <svg viewBox="0 0 24 24" class="ico"><circle cx="8" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="17" r="2.2" fill="currentColor"/></svg>
+      Jugar
+    </button>
+    <button class="tab" data-view="eggs">
+      <svg viewBox="0 0 24 24" class="ico"><ellipse cx="12" cy="13" rx="7" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15" r="2.6" fill="currentColor"/></svg>
+      Huevos
+      <span class="badge" id="eggs-badge" hidden>0</span>
+    </button>
+    <button class="tab" data-view="more">
+      <svg viewBox="0 0 24 24" class="ico"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
+      Más
+    </button>
+  </nav>
+</div>
+
+<!-- Modal genérico -->
+<div id="modal-backdrop" hidden>
+  <div id="modal" role="dialog" aria-modal="true">
+    <button id="modal-close" aria-label="Cerrar">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="ads-config.js"></script>
+<script src="admob-bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

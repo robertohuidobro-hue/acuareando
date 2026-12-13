@@ -22,7 +22,8 @@ android {
     defaultConfig {
         applicationId "es.mareando.acuareando"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode  2
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode  3
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
